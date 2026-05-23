@@ -1,0 +1,133 @@
+package Figuras;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+/**
+ * Esta clase denominada VentanaPiramide define una ventana para
+ * ingresar los datos de una piramide y calcular su volumen y superficie.
+ * @version 1.2/2020
+ */
+public class VentanaPiramide extends JFrame implements ActionListener {
+    // Un contenedor de elementos graficos
+    private Container contenedor;
+    /* Etiquetas estaticas para identificar los campos de texto a ingresar y calcular */
+    private JLabel base, altura, apotema, volumen, superficie;
+    // Campos de texto a ingresar
+    private JTextField campoBase, campoAltura, campoApotema;
+    // Boton para realizar los calculos numericos
+    private JButton calcular;
+
+    /**
+     * Constructor de la clase VentanaPiramide
+     */
+    public VentanaPiramide() {
+        inicio();
+        setTitle("Piramide"); // Establece el titulo de la ventana
+        setSize(280, 240); // Establece el tamano de la ventana
+        setLocationRelativeTo(null); /* La ventana se posiciona en el centro de la pantalla */
+        setResizable(false); /* Establece que el boton de cerrar permitira salir de la aplicacion */
+    }
+
+    /**
+     * Metodo que crea la ventana con sus diferentes componentes graficos
+     */
+    private void inicio() {
+        contenedor = getContentPane(); /* Obtiene el panel de contenidos de la ventana */
+        contenedor.setLayout(null); /* Establece que el contenedor no tiene un layout */
+
+        /* Establece la etiqueta y campo de texto para la base de la piramide */
+        base = new JLabel();
+        base.setText("Base (cms):");
+        // Establece la posicion de la etiqueta de la base de la piramide
+        base.setBounds(20, 20, 135, 23);
+        campoBase = new JTextField();
+        /* Establece la posicion del campo de texto de la base de la piramide */
+        campoBase.setBounds(120, 20, 135, 23);
+
+        /* Establece la etiqueta y campo de texto para la altura de la piramide */
+        altura = new JLabel();
+        altura.setText("Altura (cms):");
+        // Establece la posicion de la etiqueta de la altura de la piramide
+        altura.setBounds(20, 50, 135, 23);
+        campoAltura = new JTextField();
+        /* Establece la posicion del campo de texto de la altura de la piramide */
+        campoAltura.setBounds(120, 50, 135, 23);
+
+        /* Establece la etiqueta y campo de texto para el apotema de la piramide */
+        apotema = new JLabel();
+        apotema.setText("Apotema (cms):");
+        // Establece la posicion de la etiqueta del apotema de la piramide
+        apotema.setBounds(20, 80, 135, 23);
+        campoApotema = new JTextField();
+        /* Establece la posicion del campo de texto del apotema de la piramide */
+        campoApotema.setBounds(120, 80, 135, 23);
+
+        /* Establece el boton para calcular volumen y superficie de la piramide */
+        calcular = new JButton();
+        calcular.setText("Calcular");
+        calcular.setBounds(120, 110, 135, 23); /* Establece la posicion del boton calcular */
+        /* Agrega al boton un ActionListener para que gestione eventos del boton */
+        calcular.addActionListener(this);
+
+        // Establece la etiqueta y el valor del volumen de la piramide
+        volumen = new JLabel();
+        volumen.setText("Volumen (cm3):");
+        // Establece la posicion de la etiqueta de volumen de la piramide
+        volumen.setBounds(20, 140, 135, 23);
+
+        // Establece la etiqueta y el valor de la superficie de la piramide
+        superficie = new JLabel();
+        superficie.setText("Superficie (cm2):");
+        // Establece la posicion de la etiqueta de superficie de la piramide
+        superficie.setBounds(20, 170, 135, 23);
+
+        // Se anade cada componente grafico al contenedor de la ventana
+        contenedor.add(base);
+        contenedor.add(campoBase);
+        contenedor.add(altura);
+        contenedor.add(campoAltura);
+        contenedor.add(apotema);
+        contenedor.add(campoApotema);
+        contenedor.add(calcular);
+        contenedor.add(volumen);
+        contenedor.add(superficie);
+    }
+
+    /**
+     * Metodo que gestiona los eventos generados en la ventana de la
+     * esfera throws Exception Excepcion al ingresar un campo nulo o
+     * error en formato de numero
+     */
+    public void actionPerformed(ActionEvent event) {
+        Piramide piramide;
+        boolean error = false;
+        double base = 0;
+        double altura = 0;
+        double apotema = 0;
+        try {
+            // Se obtiene y convierte el valor numerico de la base
+            base = Double.parseDouble(campoBase.getText());
+            // Se obtiene y convierte el valor numerico de la altura
+            altura = Double.parseDouble(campoAltura.getText());
+            // Se obtiene y convierte el valor numerico del apotema
+            apotema = Double.parseDouble(campoApotema.getText());
+            // Se crea un objeto Piramide
+            piramide = new Piramide(base, altura, apotema);
+            // Se muestra el volumen
+            volumen.setText("Volumen (cm3): " + String.format("%.2f", piramide.calcularVolumen()));
+            // Se muestra la superficie
+            superficie.setText("Superficie (cm2): " + String.format("%.2f", piramide.calcularSuperficie()));
+        } catch (Exception e) {
+            error = true; // Si ocurre una excepcion
+        } finally {
+            if (error) { /* Si ocurre una excepcion, se muestra un mensaje de error */
+                JOptionPane.showMessageDialog(null, "Campo nulo o error en formato de numero",
+                        "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+}
